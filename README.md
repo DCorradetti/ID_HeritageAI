@@ -1,89 +1,147 @@
 # HeritageAI
 
-**Intelligenza artificiale multimodale centrata sull’uomo per la conservazione del patrimonio culturale costruito.**
+### Human-Centred Multimodal AI for Built Cultural Heritage Conservation
 
-HeritageAI è un progetto di ricerca e sviluppo promosso da **STAP** per collegare il rilievo 3D di un monumento, la conoscenza tecnica e storica e la documentazione degli interventi. L’obiettivo è costruire una memoria continua del bene e aiutare gli specialisti a interpretare le evidenze e preparare le relazioni, mantenendo la diagnosi, le decisioni e la validazione nelle mani del tecnico qualificato.
+![Status: research proposal](https://img.shields.io/badge/Status-Research_proposal-6366f1)
+![Viewer: working prototype](https://img.shields.io/badge/Viewer-Working_prototype-2563eb)
+![Human validation: required](https://img.shields.io/badge/Human_validation-Required-16a34a)
+![Approach: evidence first](https://img.shields.io/badge/Approach-Evidence_first-0d9488)
+[![Demo videos: 14](https://img.shields.io/badge/Demo_videos-14-dc2626?logo=youtube&logoColor=white)](#demo-videos)
 
-Questo repository raccoglie la presentazione del progetto e **14 video dimostrativi dell’HeritageAI Viewer**, il prototipo che costituisce la base di partenza della ricerca. Al momento non contiene il codice sorgente o un pacchetto di installazione del Viewer.
+![3D Gaussian Splatting](https://img.shields.io/badge/3D-Gaussian_Splatting-7c3aed)
+![Laser point clouds](https://img.shields.io/badge/Geometry-Laser_point_clouds-0284c7)
+![Knowledge graphs](https://img.shields.io/badge/Knowledge-Graphs-ea580c)
+![Multimodal AI](https://img.shields.io/badge/AI-Multimodal-db2777)
+![Research: multi-agent systems](https://img.shields.io/badge/Research-Multi--agent_systems-9333ea)
+![Heritage units](https://img.shields.io/badge/Data_model-Heritage_units-0891b2)
 
-## Dal rilievo alla memoria del monumento
+**A continuous memory of the monument, from 3D survey to evidence-based conservation.**
 
-L’elemento comune è l’**Unità di Patrimonio**: una colonna, una volta, un retablo, una copertura o un altro elemento riconoscibile. Ogni unità ha un’identità e un dossier che collega geometria, immagini, materiali, anomalie, osservazioni, prove, documenti e interventi nel tempo.
+HeritageAI is a research and development project proposed by **STAP** to connect a monument’s 3D survey with its technical knowledge, historical sources and intervention records. It aims to help specialists interpret evidence and prepare documentation while keeping diagnosis, decisions, approval and professional responsibility with qualified people.
 
-Il progetto propone quattro componenti principali:
+This repository presents the project and hosts **14 demonstration videos of the HeritageAI Viewer**, the working prototype that provides the starting point for the research. It currently contains documentation and videos; the Viewer’s source code and an installation package are not included.
 
-1. **Registro 3D integrato:** nuvola di punti laser per la geometria e 3D Gaussian Splatting per l’aspetto delle superfici, organizzati in unità e famiglie, con segmentazione assistita e revisione umana.
-2. **Grafo della conoscenza:** collegamenti espliciti tra unità, evidenze, materiali, diagnosi, fonti storiche e interventi.
-3. **Modello formale dei requisiti documentali:** regole verificabili dal computer per supportare la completezza e la coerenza delle relazioni nel quadro del Decreto-Lei portoghese n.º 140/2009, distinguendo i controlli documentali dal giudizio esperto.
-4. **Agenti di IA multimodale:** assistenza all’ispezione, alla diagnosi, alla consultazione delle fonti, alla redazione e alla verifica, con origine delle affermazioni ricostruibile e validazione umana.
+[Explore the videos](#demo-videos) · [See the prototype’s scope](#the-existing-heritageai-viewer) · [Read the research objectives](#research-objectives)
 
-Il ciclo previsto è **evento → Relazione Preliminare → monitoraggio dell’intervento → Relazione Finale → aggiornamento dei dossier**. Le informazioni raccolte durante un intervento diventano la base di quello successivo.
+## From a survey to a living record
 
-## HeritageAI Viewer: il prototipo esistente
+The shared building block is the **Heritage Unit**: a column, vault, altarpiece, roof or another identifiable element. Each unit has an identity and a dossier linking geometry, images, materials, anomalies, observations, tests, documents and interventions over time.
 
-Il Viewer è stato sviluppato con risorse proprie di STAP ed è già applicato al rilievo della **Ermida de Nossa Senhora de Guadalupe**, a Vila do Bispo, in Algarve. L’allegato tecnico descrive un rilievo eseguito nel novembre 2026 con autorizzazione del Património Cultural, I.P., un modello Gaussian Splatting di circa tre milioni di primitive e un’organizzazione in 34 unità e 15 famiglie.
+The proposed platform brings together four components:
 
-Il prototipo permette già di:
-
-- navigare nel modello e consultare l’albero delle Unità di Patrimonio;
-- aprire il dossier di un’unità e consultarne stato, anomalie, fotografie, documenti, storia e collegamenti HBIM e Getty AAT;
-- applicare colorazioni per unità, famiglia, anomalia, età del dato o errore di ancoraggio;
-- segmentare il modello con revisione umana registrata;
-- esplorare il confronto tra campagne e registrare anomalie, prove e misure con l’incertezza associata.
-
-**Le dimostrazioni illustrano un prototipo, non una piattaforma di ricerca già completata.** Nell’allegato, le prove e la seconda campagna dimostrativa sono simulate. La segmentazione automatica affidabile è ancora limitata soprattutto a pavimenti e pareti; le altre unità richiedono lavoro manuale. La diagnosi assistita produce bozze e non dispone ancora della tracciabilità verificata e della valutazione indipendente previste dal progetto. Il modello della legge, la verifica di conformità, la redazione delle relazioni legali, il monitoraggio del cantiere e la validazione metrica su campagne reali restano sviluppi da realizzare o validare.
-
-## Video dimostrativi
-
-I file originali sono raccolti nella cartella [`videos/`](videos/). Aprire un collegamento per visualizzare il video su GitHub, quando l’anteprima è disponibile, oppure scaricarlo.
-
-### Funzioni del Viewer
-
-| Video | Tema |
+| Component | Purpose |
 | --- | --- |
-| [01 — Panoramica e navigazione](videos/01_panoramica_navegacao.mp4) | Esplorazione del modello e dell’interfaccia |
-| [02 — Unità di Patrimonio](videos/02_unidades_patrimonio.mp4) | Organizzazione del monumento in unità e famiglie |
-| [03 — Colorazioni e livelli](videos/03_coloracoes_camadas.mp4) | Lettura tematica del modello |
-| [04 — Dossier](videos/04_dossier.mp4) | Informazioni associate alle unità |
-| [05 — Segmentazione](videos/05_segmentar.mp4) | Suddivisione del modello e revisione |
-| [06 — Campagne e confronto](videos/06_campanhas_comparacao.mp4) | Interfaccia per confrontare campagne |
-| [07 — Diagnosi](videos/07_diagnostico.mp4) | Funzioni dimostrative di supporto alla diagnosi |
-| [08 — Occorrenze HDL](videos/08_ocorrencias_hdl.mp4) | Gestione delle occorrenze nel Viewer |
-| [09 — Documenti](videos/09_documentos.mp4) | Consultazione della documentazione |
-| [10 — Intervento / obra](videos/10_obra.mp4) | Area dimostrativa dedicata all’intervento |
-| [11 — Profili e provenienza](videos/11_perfis_proveniencia.mp4) | Profili e informazioni sulla provenienza |
+| **Integrated 3D record** | Combine laser point clouds for geometry with 3D Gaussian Splatting for surface appearance; organise the record into units and families through assisted segmentation and human review. |
+| **Knowledge graph** | Connect units to evidence, materials, observations, diagnoses, historical sources and interventions. |
+| **Formal model of documentary requirements** | Support checks of report completeness and consistency against the requirements addressed by the project under Portuguese Decreto-Lei n.º 140/2009, keeping documentary checks distinct from expert judgement. |
+| **Multimodal AI agents** | Assist inspection, diagnosis, source consultation, drafting and verification, with traceable claims and mandatory human validation. |
 
-### Percorsi completi
+The intended workflow is:
 
-| Video | Percorso |
+**Event → Preliminary Report → Intervention monitoring → Final Report → Updated unit dossiers**
+
+Evidence collected during one intervention becomes the starting point for the next, preserving the monument’s memory across teams and campaigns.
+
+## The existing HeritageAI Viewer
+
+![Prototype: existing](https://img.shields.io/badge/Prototype-Existing-2563eb)
+![Case study: Guadalupe](https://img.shields.io/badge/Case_study-Ermida_de_Guadalupe-0f766e)
+![Location: Algarve, Portugal](https://img.shields.io/badge/Location-Algarve%2C_Portugal-047857)
+![Segmentation: human reviewed](https://img.shields.io/badge/Segmentation-Human_reviewed-65a30d)
+
+The Viewer was developed with STAP’s own resources and has already been applied to a survey of the **Ermida de Nossa Senhora de Guadalupe**, in Vila do Bispo, Algarve. The technical annex describes a November 2026 survey authorised by Património Cultural, I.P., a Gaussian Splatting model with approximately three million primitives, and a structure of 34 units in 15 families.
+
+The prototype already supports:
+
+- navigation through the model and the Heritage Unit tree;
+- unit dossiers containing condition records, anomalies, positioned photographs, documents, history, and HBIM and Getty AAT links;
+- thematic colouring by unit, family, anomaly, data age or anchoring error;
+- model segmentation with recorded human review;
+- exploration of campaign comparisons and recording of anomalies, tests and measurements with campaign uncertainty.
+
+### What the demonstrations establish
+
+**These videos demonstrate a prototype, not a completed research platform.** In the technical annex, the demonstration’s tests and second campaign are simulated. Reliable automatic segmentation is still largely limited to floors and walls; other units require manual work. Assisted diagnosis produces drafts and has not yet undergone the verified provenance checks and independent evaluation planned for the project.
+
+The formal model of requirements, compliance checking, legal report drafting, intervention monitoring, and metric validation across real campaigns remain research and development tasks. The videos covering these subject areas should be understood in that prototype context.
+
+## Demo videos
+
+[![Browse all videos](https://img.shields.io/badge/Browse-All_14_videos-dc2626?logo=youtube&logoColor=white)](videos/)
+![Feature walkthroughs: 11](https://img.shields.io/badge/Feature_walkthroughs-11-2563eb)
+![End-to-end walkthroughs: 3](https://img.shields.io/badge/End--to--end_walkthroughs-3-7c3aed)
+![Format: MP4](https://img.shields.io/badge/Video_format-MP4-475569)
+
+All original files are in [`videos/`](videos/). Open a link to view the video on GitHub where a preview is available, or download it. Original Portuguese filenames are preserved.
+
+### Feature walkthroughs
+
+| Video | Topic |
 | --- | --- |
-| [P1 — Da zero alla segmentazione](videos/P1_do_zero_segmentacao.mp4) | Introduzione e organizzazione del modello |
-| [P2 — Dati e campagne](videos/P2_dados_campanhas.mp4) | Esplorazione dei dati e delle campagne |
-| [P3 — Diagnosi, documenti e intervento](videos/P3_diagnostico_documentos_obra.mp4) | Percorso nelle relative aree del prototipo |
+| [01 — Overview and navigation](videos/01_panoramica_navegacao.mp4) | Exploring the model and interface |
+| [02 — Heritage Units](videos/02_unidades_patrimonio.mp4) | Organising the monument into units and families |
+| [03 — Colouring and layers](videos/03_coloracoes_camadas.mp4) | Thematic views of the model |
+| [04 — Unit dossier](videos/04_dossier.mp4) | Information associated with each unit |
+| [05 — Segmentation](videos/05_segmentar.mp4) | Dividing the model and reviewing the result |
+| [06 — Campaigns and comparison](videos/06_campanhas_comparacao.mp4) | The campaign comparison interface |
+| [07 — Diagnosis](videos/07_diagnostico.mp4) | Demonstration of diagnosis support features |
+| [08 — HDL occurrences](videos/08_ocorrencias_hdl.mp4) | Recording and managing occurrences in the Viewer |
+| [09 — Documents](videos/09_documentos.mp4) | Consulting supporting documentation |
+| [10 — Intervention / works](videos/10_obra.mp4) | The prototype area dedicated to interventions |
+| [11 — Profiles and provenance](videos/11_perfis_proveniencia.mp4) | Profiles and provenance information |
 
-## Obiettivi della ricerca
+### End-to-end walkthroughs
 
-L’allegato tecnico propone un programma di **24 mesi**, con periodo previsto **gennaio 2027 – dicembre 2028**, e il passaggio a un prototipo integrato dimostrato in ambiente reale (**TRL 6**). La validazione è prevista su due monumenti, a partire dalla Ermida de Guadalupe; il secondo caso è da confermare.
-
-| Indicatore | Obiettivo da validare |
+| Video | Workflow |
 | --- | --- |
-| Tempo di preparazione della Relazione Preliminare | Riduzione ≥ 30% rispetto al riferimento misurato |
-| Requisiti documentali verificati automaticamente | ≥ 80% dei requisiti verificabili individuati |
-| Affermazioni tecniche con origine verificabile | ≥ 95% |
-| Tipi di dati associati al registro | ≥ 6 |
-| Scostamento geometrico dal riferimento indipendente | ≤ 3 cm |
-| Concordanza della diagnosi assistita con esperti indipendenti | κ di Cohen ≥ 0,65 |
+| [P1 — From scratch to segmentation](videos/P1_do_zero_segmentacao.mp4) | Getting started and organising the model |
+| [P2 — Data and campaigns](videos/P2_dados_campanhas.mp4) | Exploring data and survey campaigns |
+| [P3 — Diagnosis, documents and interventions](videos/P3_diagnostico_documentos_obra.mp4) | A walkthrough of the corresponding prototype areas |
 
-Questi valori sono **traguardi del progetto**, non risultati già ottenuti dal Viewer. Le attività comprendono requisiti e casi d’uso, conoscenza tecnica, grafo e modello dei requisiti, rilievo e segmentazione, agenti e tracciabilità, integrazione e dimostratori. Una componente esplorativa studierà anche decisioni circoscritte del flusso di lavoro, valutate in modalità ombra nei dimostratori, senza effetti autonomi sul lavoro reale.
+## Research objectives
 
-## Principi di sviluppo
+![Planned duration: 24 months](https://img.shields.io/badge/Planned_duration-24_months-475569)
+![Planned period: 2027–2028](https://img.shields.io/badge/Planned_period-2027%E2%80%932028-475569)
+![Target maturity: TRL 6](https://img.shields.io/badge/Target_maturity-TRL_6-6366f1)
+![Planned validation: 2 monuments](https://img.shields.io/badge/Planned_validation-2_monuments-0d9488)
 
-- **Lo specialista decide:** il sistema propone; il tecnico verifica, corregge, approva e firma.
-- **Conclusioni fondate sulle evidenze:** collegamento tra affermazione, unità, osservazione, fonte e metodo.
-- **Risultati misurati:** confronto con processi di riferimento e valutazione indipendente.
-- **Interoperabilità:** uso previsto di standard quali CIDOC CRM, Getty AAT e IFC e di formati aperti per i rilievi, tra cui PLY, LAS ed E57.
-- **Continuità nel tempo:** identità delle unità e dossier aggiornati attraverso campagne e interventi successivi.
+The technical annex proposes a **24-month programme, January 2027–December 2028**, leading to an integrated prototype demonstrated in a relevant environment (**TRL 6**). Validation is planned on two monuments, starting with the Ermida de Guadalupe; the second case remains to be confirmed.
 
-## Fonte e stato della presentazione
+| Indicator | Research target |
+| --- | --- |
+| Preliminary Report preparation time | **≥ 30% reduction** against a measured baseline |
+| Automatically checked documentary requirements | **≥ 80%** of the identified verifiable requirements |
+| Technical claims with verifiable provenance | **≥ 95%** |
+| Data types associated with the record | **≥ 6** |
+| Geometric deviation from an independent reference | **≤ 3 cm** |
+| Agreement between assisted diagnosis and independent experts | **Cohen’s κ ≥ 0.65** |
 
-Presentazione ricavata dall’allegato tecnico **HeritageAI, versione 13, revisione italiana DC**, disponibile alla data del 2 dicembre 2026. Il documento descrive una proposta di ricerca e contiene elementi ancora da confermare: il calendario e gli obiettivi qui riportati sono quindi indicati come previsti. Questa pagina non attesta l’approvazione del finanziamento o la formalizzazione di partnership.
+**These are targets to be validated, not performance results already achieved by the Viewer.**
+
+The research plan covers requirements and use cases; technical knowledge; the knowledge graph and formal requirements model; survey and segmentation; agents and traceability; platform integration; and real-world demonstrators. An exploratory decision layer will also study narrowly defined workflow questions. In the demonstrators it is planned to run in shadow mode alongside specialists, without autonomous effects on real work.
+
+## Development principles
+
+![Specialist oversight](https://img.shields.io/badge/Oversight-Specialist_led-16a34a)
+![Evidence provenance](https://img.shields.io/badge/Research_focus-Evidence_provenance-0d9488)
+![Interoperability](https://img.shields.io/badge/Design_goal-Interoperability-0284c7)
+![Long-term memory](https://img.shields.io/badge/Vision-Continuous_heritage_memory-7c3aed)
+
+- **The specialist decides.** The system proposes; the qualified professional checks, corrects, approves and signs.
+- **Evidence supports each conclusion.** Claims should connect to the relevant unit, observation, source and method.
+- **Performance is measured.** Components are evaluated against reference workflows and independent expert assessments.
+- **Interoperability guides the design.** Planned standards include CIDOC CRM, Getty AAT and IFC, with open survey formats including PLY, LAS and E57.
+- **Records persist across time.** Unit identities and dossiers connect successive campaigns and interventions.
+
+### Planned standards and data formats
+
+![CIDOC CRM](https://img.shields.io/badge/Planned_standard-CIDOC_CRM-0369a1)
+![Getty AAT](https://img.shields.io/badge/Planned_vocabulary-Getty_AAT-0369a1)
+![IFC](https://img.shields.io/badge/Planned_standard-IFC-0369a1)
+![PLY](https://img.shields.io/badge/Survey_format-PLY-64748b)
+![LAS](https://img.shields.io/badge/Survey_format-LAS-64748b)
+![E57](https://img.shields.io/badge/Survey_format-E57-64748b)
+
+## Source and project status
+
+This presentation is based on the **HeritageAI Technical Annex, version 13, Italian revision DC**, available on **2 December 2026**. The annex describes a research proposal and includes details still awaiting confirmation. Dates, objectives and planned validation are therefore presented as proposed work. This page does not assert funding approval or formalised partnerships.
